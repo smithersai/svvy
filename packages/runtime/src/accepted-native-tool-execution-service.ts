@@ -56,6 +56,10 @@ import {
   RuntimeLayerCommandControlPort,
   type RuntimeLayerCommandControlPortService,
 } from "./runtime-command-host-ports";
+import {
+  RuntimePrimitiveToolHostPort,
+  type RuntimeDirectNativeToolHostInput,
+} from "./runtime-native-tool-host";
 
 export type RunAcceptedLoadExtensionThroughRuntimeInput = Omit<
   RunAcceptedLoadExtensionToolCallInput,
@@ -71,6 +75,9 @@ export interface RuntimeAcceptedNativeToolExecutionService {
   ): Effect.Effect<RuntimeDirectToolApprovalDecision, RuntimeContractError>;
   runExecuteTypescript(
     input: Parameters<RuntimeLayerCommandControlPortService["runExecuteTypescript"]>[0],
+  ): Effect.Effect<import("@svvy/core").NativeToolResult, RuntimeContractError>;
+  runDirectNativeTool(
+    input: RuntimeDirectNativeToolHostInput,
   ): Effect.Effect<import("@svvy/core").NativeToolResult, RuntimeContractError>;
   runLoadExtension(
     input: RunAcceptedLoadExtensionThroughRuntimeInput,
@@ -104,13 +111,13 @@ export const layerRuntimeAcceptedNativeToolExecution = Layer.effect(
     const actorExtensionBindingState = yield* RuntimeActorExtensionBindingStatePort;
     const threadState = yield* RuntimeThreadStatePort;
     const eventBus = yield* RuntimeEventBus;
-    const queueWakeOption = yield* Effect.serviceOption(RuntimeQueueWakeService);
-    const queueWake = Option.getOrElse(queueWakeOption, () => missingRuntimeQueueWakeService);
+    const queueWake = yield* RuntimeQueueWakeService;
     const approvalWaitService = yield* RuntimeApprovalWaitService;
     const requestInputWaitService = yield* RuntimeRequestInputWaitService;
     const launchPolicy = yield* RuntimeLaunchPolicyService;
     const sourceInvalidation = yield* RuntimeSourceInvalidationService;
     const commandControl = yield* RuntimeLayerCommandControlPort;
+    const primitiveToolHost = yield* RuntimePrimitiveToolHostPort;
     const handlerThreadStartPreparationHostOption = yield* Effect.serviceOption(
       RuntimeHandlerThreadStartPreparationHost,
     );
@@ -131,6 +138,7 @@ export const layerRuntimeAcceptedNativeToolExecution = Layer.effect(
           "runtime.acceptedNativeTool.acquireDirectToolLaunch",
           acquireDirectToolLaunch(input).pipe(
             Effect.provideService(RuntimeLaunchPolicyService, launchPolicy),
+            Effect.provideService(RuntimeCommandStatePort, commandState),
           ),
         ),
       requestDirectToolApproval: (input) =>
@@ -151,6 +159,11 @@ export const layerRuntimeAcceptedNativeToolExecution = Layer.effect(
         shutdownAdmission.withAdmission(
           "runtime.acceptedNativeTool.runExecuteTypescript",
           commandControl.runExecuteTypescript(input),
+        ),
+      runDirectNativeTool: (input) =>
+        shutdownAdmission.withAdmission(
+          "runtime.acceptedNativeTool.runDirectNativeTool",
+          primitiveToolHost.runDirectNativeTool(input),
         ),
       runLoadExtension: (input) =>
         shutdownAdmission.withAdmission(
@@ -224,15 +237,6 @@ const missingHandlerThreadStartPreparationHost = RuntimeHandlerThreadStartPrepar
     Effect.die(
       new Error(
         "RuntimeAcceptedNativeToolExecution requires RuntimeHandlerThreadStartPreparationHost composition.",
-      ),
-    ),
-});
-
-const missingRuntimeQueueWakeService = RuntimeQueueWakeService.of({
-  wakeSurface: () =>
-    Effect.die(
-      new Error(
-        "RuntimeAcceptedNativeToolExecution requires RuntimeQueueWakeService for thread_start.",
       ),
     ),
 });

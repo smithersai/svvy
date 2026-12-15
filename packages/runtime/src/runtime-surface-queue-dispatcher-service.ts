@@ -15,6 +15,7 @@ import {
   RuntimeQueueStatePort,
   RuntimeRequestStatePort,
   RuntimeThreadStatePort,
+  RuntimeToolExecutionPolicyStatePort,
   RuntimeTurnStatePort,
   type PromptTarget,
   type AppLogWritePortService,
@@ -29,6 +30,7 @@ import {
   type RuntimeTurnRecord,
   type RuntimeCommandStatePortService,
   type RuntimeThreadStatePortService,
+  type RuntimeToolExecutionPolicyStatePortService,
   type RuntimeTurnStatePortService,
   type StartRuntimeTurnInput,
   type WorkspaceId,
@@ -64,6 +66,7 @@ import {
   type RuntimeAcceptedNativeToolExecutionService,
 } from "./accepted-native-tool-execution-service";
 import { RuntimeShutdownAdmission } from "./runtime-shutdown-admission";
+import { RuntimeQueueWakeBroker } from "./runtime-queue-wake-broker";
 
 const decodeCommittedUserMessageEditQueuePayload = Schema.decodeUnknownEffect(
   CommittedUserMessageEditQueuePayloadSchema,
@@ -246,8 +249,10 @@ export const layerRuntimeSurfaceQueueDispatcherService = Layer.effect(
     const appLog = yield* AppLogWritePort;
     const eventBus = yield* RuntimeEventBus;
     const sourceInvalidation = yield* RuntimeSourceInvalidationService;
+    const toolExecutionPolicyState = yield* RuntimeToolExecutionPolicyStatePort;
     const acceptedNativeTools = yield* RuntimeAcceptedNativeToolExecution;
     const shutdownAdmission = yield* RuntimeShutdownAdmission;
+    const queueWakeBroker = yield* RuntimeQueueWakeBroker;
     const completedPromptResults = new Map<string, RuntimePromptExecutionResult>();
     const requestedPromptResults = new Set<string>();
 
@@ -326,6 +331,7 @@ export const layerRuntimeSurfaceQueueDispatcherService = Layer.effect(
               eventBus,
               sourceInvalidation,
               acceptedNativeTools,
+              toolExecutionPolicyState,
               completedPromptResults,
               requestedPromptResults,
             }),
@@ -363,7 +369,7 @@ export const layerRuntimeSurfaceQueueDispatcherService = Layer.effect(
         persistRuntimeQueueDrainFailure({ request, error, appLog, eventBus }),
     });
 
-    return RuntimeSurfaceQueueDispatcherService.of({
+    const service = RuntimeSurfaceQueueDispatcherService.of({
       acceptWakeHint: (input) =>
         shutdownAdmission
           .assertAccepting("runtime.queue.dispatch.acceptWakeHint")
@@ -401,6 +407,8 @@ export const layerRuntimeSurfaceQueueDispatcherService = Layer.effect(
           ),
         ),
     });
+    yield* queueWakeBroker.register({ acceptWakeHint: service.acceptWakeHint });
+    return service;
   }),
 );
 
@@ -517,12 +525,26 @@ function startRuntimePrompt(input: {
   readonly sourceInvalidation: RuntimeSourceInvalidationService["Service"];
   readonly acceptedNativeTools: Pick<
     RuntimeAcceptedNativeToolExecutionService,
-    "runExecuteTypescript" | "runRequestUserInput"
+    "runDirectNativeTool" | "runExecuteTypescript" | "runRequestUserInput"
   >;
   readonly completedPromptResults: Map<string, RuntimePromptExecutionResult>;
   readonly requestedPromptResults: Set<string>;
+  readonly toolExecutionPolicyState: RuntimeToolExecutionPolicyStatePortService;
 }): Effect.Effect<SurfaceQueueStartedPrompt, RuntimeContractError> {
   return Effect.gen(function* () {
+    const executionPolicy = yield* input.toolExecutionPolicyState
+      .readPolicy({ workspaceId: input.workspaceId })
+      .pipe(
+        Effect.mapError(
+          (cause) =>
+            new RuntimeContractError({
+              operation: "runtime.queue.dispatch.readToolExecutionPolicy",
+              reason: "state-conflict",
+              message: cause.message,
+              cause,
+            }),
+        ),
+      );
     const promptContext = buildRuntimePromptExecutionContext({
       target: input.target,
       turn: input.turn,
@@ -585,6 +607,7 @@ function startRuntimePrompt(input: {
         queueState: input.queueState,
         eventBus: input.eventBus,
         sourceInvalidation: input.sourceInvalidation,
+        executionPolicy,
       }),
     });
     const execute = input.promptExecution

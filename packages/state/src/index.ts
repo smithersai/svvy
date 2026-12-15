@@ -1,4 +1,5 @@
 export { layerAppLogWritePort } from "./app-log-write-port";
+export { APP_LOG_DATABASE_FILENAME } from "./app-log-store";
 export { layerExtensionStatePort } from "./extension-state-port";
 export { layerExtensionSnapshotStatePort } from "./extension-snapshot-state-port";
 export { layerExtensionSnapshotSettingsStatePort } from "./extension-snapshot-settings-state-port";
@@ -56,6 +57,8 @@ export {
   decodeUnknownMarkSessionUnreadCommandInputExit,
   decodeUnknownMarkVisibleAppLogRangeReadCommandInputEffect,
   decodeUnknownMarkVisibleAppLogRangeReadCommandInputExit,
+  decodeUnknownSetAppLogViewPreferencesCommandInputEffect,
+  decodeUnknownSetAppLogViewPreferencesCommandInputExit,
   decodeUnknownPromoteProfileExtensionDefaultCommandInputEffect,
   decodeUnknownPromoteProfileExtensionDefaultCommandInputExit,
   decodeUnknownUpdateAppPreferencesCommandInputEffect,
@@ -108,6 +111,8 @@ export {
   encodeMarkSessionUnreadCommandInputExit,
   encodeMarkVisibleAppLogRangeReadCommandInputEffect,
   encodeMarkVisibleAppLogRangeReadCommandInputExit,
+  encodeSetAppLogViewPreferencesCommandInputEffect,
+  encodeSetAppLogViewPreferencesCommandInputExit,
   encodeCreateManagedSnippetCommandInputEffect,
   encodeCreateManagedSnippetCommandInputExit,
   encodeDeleteManagedSnippetCommandInputEffect,
@@ -166,6 +171,7 @@ export {
   MarkSessionReadCommandInputSchema,
   MarkSessionUnreadCommandInputSchema,
   MarkVisibleAppLogRangeReadCommandInputSchema,
+  SetAppLogViewPreferencesCommandInputSchema,
   PromoteProfileExtensionDefaultCommandInputSchema,
   RecordProviderAuthStatusCommandInputSchema,
   RemoveExtensionEnvOverrideCommandInputSchema,
@@ -207,6 +213,7 @@ export type {
   MarkSessionReadCommandInput,
   MarkSessionUnreadCommandInput,
   MarkVisibleAppLogRangeReadCommandInput,
+  SetAppLogViewPreferencesCommandInput,
   OrchestratorAgentProfileInput,
   PromoteProfileExtensionDefaultCommandInput,
   RecordProviderAuthStatusCommandInput,

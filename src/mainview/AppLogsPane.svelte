@@ -1,9 +1,6 @@
-<script module lang="ts">
-  const LOG_SCROLL_OFFSET_BY_PANEL = new Map<string, number>();
-</script>
-
 <script lang="ts">
   import CheckIcon from "@lucide/svelte/icons/check";
+  import type { AppLogViewPreferences } from "@svvy/core";
   import CopyIcon from "@lucide/svelte/icons/copy";
   import { createVirtualizer } from "@tanstack/svelte-virtual";
   import { onMount, tick, untrack } from "svelte";
@@ -21,6 +18,7 @@
     formatAppLogCount,
     mergeAppLogEntries,
   } from "./app-logs";
+  import { createAppLogViewPreferencesWriter } from "./app-log-view-preferences";
   import ExtensionListRow from "./ExtensionListRow.svelte";
   import Button from "./ui/Button.svelte";
   import CompactSelect from "./ui/CompactSelect.svelte";
@@ -32,10 +30,10 @@
 
   type Props = {
     runtime: ChatRuntime;
-    panelId: string;
+    panelId?: string;
   };
 
-  let { runtime, panelId }: Props = $props();
+  let { runtime }: Props = $props();
 
   const LEVEL_FILTERS: Array<{ level: AppLogLevel | "all"; label: string; shortLabel: string }> = [
     { level: "all", label: "All levels", shortLabel: "All" },
@@ -103,6 +101,10 @@
   let lastMarkedVisibleSeq = $state(0);
   let copyResetTimer: number | null = null;
   let scrollStateFrame: number | null = null;
+  let viewSaveTimer: number | null = null;
+  let pendingViewPreferences: AppLogViewPreferences | null = null;
+  let lastSavedViewKey: string | null = null;
+  let disposed = false;
   let unsubscribeLogUpdate: (() => void) | null = null;
   let unsubscribeRuntime: (() => void) | null = null;
 
@@ -113,11 +115,15 @@
   const COPY_ALL_WARNING_STORAGE_KEY = "svvy.appLogs.copyAllWarningDismissed";
   const LOG_ROW_ESTIMATE_PX = 72;
   const APP_LOG_TAIL_THRESHOLD_PX = 40;
+  const viewPreferencesWriter = createAppLogViewPreferencesWriter((preferences) =>
+    runtime.setAppLogsViewPreferences(preferences),
+  );
 
   function syncRuntimeSnapshot(): void {
     const snapshot = runtime.appLogsSnapshot;
     if (snapshot && levelFilter === "all" && sourceFilter === "all" && !query.trim()) {
       readModel = snapshot;
+      lastSavedViewKey = JSON.stringify(snapshot.persistedView);
       loading = false;
     }
   }
@@ -266,10 +272,47 @@
     if (!listElement) return;
     const instance = get(virtualizer);
     bottomPinned = instance.isAtEnd(APP_LOG_TAIL_THRESHOLD_PX);
-    LOG_SCROLL_OFFSET_BY_PANEL.set(panelId, listElement.scrollTop);
+    scheduleViewPreferenceSave();
     if (bottomPinned || instance.getDistanceFromEnd() <= 0) {
       newLogsWhileAway = 0;
     }
+  }
+
+  function scheduleViewPreferenceSave() {
+    if (!listElement) return;
+    const preferences = {
+      scrollTop: Math.max(0, listElement.scrollTop),
+      followTail: bottomPinned,
+    };
+    const key = JSON.stringify(preferences);
+    if (key === lastSavedViewKey) return;
+    pendingViewPreferences = preferences;
+    if (viewSaveTimer !== null) {
+      window.clearTimeout(viewSaveTimer);
+    }
+    viewSaveTimer = window.setTimeout(() => {
+      viewSaveTimer = null;
+      flushPendingViewPreferenceSave();
+    }, 200);
+  }
+
+  function flushPendingViewPreferenceSave(): void {
+    const preferences = pendingViewPreferences;
+    if (!preferences) return;
+    pendingViewPreferences = null;
+    lastSavedViewKey = JSON.stringify(preferences);
+    void viewPreferencesWriter.write(preferences).then(
+      () => {
+        if (!disposed && readModel) {
+          readModel = { ...readModel, persistedView: preferences };
+        }
+      },
+      (cause) => {
+        if (!disposed) {
+          error = cause instanceof Error ? cause.message : "Unable to save app log view.";
+        }
+      },
+    );
   }
 
   function handleListScroll() {
@@ -298,7 +341,7 @@
       newLogsWhileAway = 0;
       const behavior: ScrollBehavior = smooth && !prefersReducedMotion() ? "smooth" : "auto";
       get(virtualizer).scrollToEnd({ behavior });
-      LOG_SCROLL_OFFSET_BY_PANEL.set(panelId, listElement.scrollTop);
+      scheduleViewPreferenceSave();
       if (markRead) {
         void markVisibleLogsRead();
       }
@@ -346,8 +389,8 @@
   }
 
   async function loadLogs(options: { forceTail?: boolean; smoothTail?: boolean } = {}) {
-    const shouldFollowTail = options.forceTail === true;
-    const scrollOffset = listElement?.scrollTop ?? LOG_SCROLL_OFFSET_BY_PANEL.get(panelId) ?? 0;
+    const currentView = readModel?.persistedView ?? runtime.appLogsSnapshot?.persistedView;
+    const scrollOffset = listElement?.scrollTop ?? currentView?.scrollTop ?? 0;
     loading = !readModel;
     error = null;
     try {
@@ -359,10 +402,11 @@
       });
       readModel = next;
       hasOlderLogs = next.entries.length >= LOG_LIST_LIMIT;
-      if (shouldFollowTail) {
+      lastSavedViewKey = JSON.stringify(next.persistedView);
+      if (options.forceTail === true || next.persistedView.followTail) {
         scrollToTail({ smooth: options.smoothTail });
       } else {
-        restoreScrollOffset(scrollOffset);
+        restoreScrollOffset(next.persistedView.scrollTop ?? scrollOffset);
       }
     } catch (err) {
       error = err instanceof Error ? err.message : "Unable to load app logs.";
@@ -403,8 +447,10 @@
       hasOlderLogs = older.entries.length >= LOG_PAGE_LIMIT;
       if (older.entries.length === 0) return;
       readModel = {
+        ...readModel,
         entries: mergeAppLogEntries(readModel.entries, older.entries).slice(-LOG_MAX_LOADED),
         summary: older.summary,
+        persistedView: readModel.persistedView,
       };
     } catch (err) {
       error = err instanceof Error ? err.message : "Unable to load older app logs.";
@@ -502,7 +548,7 @@
   }
 
   onMount(() => {
-    void loadLogs({ forceTail: !LOG_SCROLL_OFFSET_BY_PANEL.has(panelId) });
+    void loadLogs({ forceTail: runtime.appLogsSnapshot?.persistedView.followTail ?? false });
     unsubscribeLogUpdate = runtime.subscribeAppLogUpdate((payload) => {
       if (!readModel) return;
       const next = applyAppLogLiveUpdate({
@@ -520,12 +566,18 @@
       syncRuntimeSnapshot();
     });
     return () => {
+      disposed = true;
       if (scrollStateFrame !== null) {
         cancelAnimationFrame(scrollStateFrame);
       }
       if (copyResetTimer !== null) {
         window.clearTimeout(copyResetTimer);
       }
+      if (viewSaveTimer !== null) {
+        window.clearTimeout(viewSaveTimer);
+        viewSaveTimer = null;
+      }
+      flushPendingViewPreferenceSave();
       unsubscribeLogUpdate?.();
       unsubscribeRuntime?.();
     };

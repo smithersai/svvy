@@ -71,7 +71,11 @@ import type {
 } from "@svvy/extensions";
 import type { WorkspaceInfoResponse, WorkspaceKind } from "../shared/workspace-contract";
 import { appendAppLoggerEvent, createAppLogger, type BridgeLogLevel } from "./app-logger";
-import { createStateAppLogsFacade, type StateAppLogsFacade } from "@svvy/state";
+import {
+  APP_LOG_DATABASE_FILENAME,
+  createStateAppLogsFacade,
+  type StateAppLogsFacade,
+} from "@svvy/state";
 import {
   markPersistedWorkspaceGeneratedPackageLinksRepairNeeded,
   recordPersistedWorkspaceGeneratedPackageLinkStatus,
@@ -128,6 +132,10 @@ type WorkspaceGeneratedPackageBoundaryHost = RuntimeGeneratedPackageRefreshBound
   readonly generatedPackageRoots: GeneratedPackageRoots;
   readonly extensionStatePort: ExtensionStatePortService;
   generatedPackageLinkPath(input: GeneratedPackageWorkspaceLinkRepairInput): Promise<AbsolutePath>;
+};
+
+const stateDigest = {
+  sha256Hex: (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex"),
 };
 
 export async function applyExtensionManagementRuntimeRequest(
@@ -887,6 +895,7 @@ export class WorkspaceRuntimeRegistry {
       refCount: number;
     }
   >();
+  private appGlobalAppLogFacade: StateAppLogsFacade | null = null;
   private readonly agentDir: string;
   private readonly appDataDir: string;
   private readonly sourceInvalidationHost: RuntimeSourceInvalidationHost;
@@ -1933,7 +1942,7 @@ export class WorkspaceRuntimeRegistry {
       const agentSettingsStore = createAgentSettingsStore({
         agentDir: this.agentDir,
       });
-      appLogs = this.acquireAppLogFacade(cwd);
+      appLogs = this.acquireAppLogFacade(workspaceId, cwd);
       appLog = createAppLogger({
         appLogs,
         forwardBridgeLog: (level, message, source, details, error) => {
@@ -2719,7 +2728,7 @@ export class WorkspaceRuntimeRegistry {
     const agentSettingsStore = createAgentSettingsStore({
       agentDir: this.agentDir,
     });
-    const appLogs = this.acquireAppLogFacade(cwd);
+    const appLogs = this.acquireAppGlobalAppLogFacade();
     const appLog = createAppLogger({
       appLogs,
       forwardBridgeLog: (level, message, source, details, error) => {
@@ -2753,7 +2762,7 @@ export class WorkspaceRuntimeRegistry {
         catalog.setWorkflowsGeneratedPackageLogListener(null);
         catalog.setAppLogListener(null);
         await catalog.dispose();
-        this.releaseAppLogFacade(cwd);
+        this.releaseAppGlobalAppLogFacade();
       },
     };
   }
@@ -2818,6 +2827,36 @@ export class WorkspaceRuntimeRegistry {
       sandboxHostSupport: this.options.sandboxHostSupport,
       runtimeLayerConfig: this.options.runtimeLayerConfig,
       commandRegistry,
+      primitiveToolHost: {
+        runDirectNativeTool: (request) =>
+          Effect.tryPromise({
+            try: async (signal) => {
+              const runtime =
+                this.getWorkspaceHostRecord(request.workspaceId) ??
+                (appGlobal.workspaceId === request.workspaceId ? appGlobal : undefined);
+              if (!runtime) {
+                throw new RuntimeContractError({
+                  operation: "workspace-runtime-registry.directNativeTool",
+                  reason: "target-not-found",
+                  message: `Direct ${request.toolName} execution requires an open workspace runtime for ${request.workspaceId}.`,
+                });
+              }
+              return runtime.catalog.runPrimitiveDirectTool(request, signal);
+            },
+            catch: (cause) =>
+              cause instanceof RuntimeContractError
+                ? cause
+                : new RuntimeContractError({
+                    operation: "workspace-runtime-registry.directNativeTool",
+                    reason: "state-conflict",
+                    message:
+                      cause instanceof Error
+                        ? cause.message
+                        : "Direct native tool execution failed.",
+                    cause,
+                  }),
+          }),
+      },
       executeTypescriptHost: {
         runExecuteTypescript: (request) =>
           Effect.tryPromise({
@@ -3298,9 +3337,7 @@ export class WorkspaceRuntimeRegistry {
       this.stateOwnedAppPreferences ??
       createAgentSettingsStore({ agentDir: this.agentDir }).getState().appPreferences;
     return {
-      digest: {
-        sha256Hex: (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex"),
-      },
+      digest: stateDigest,
       idFactory: (prefix: string) => `${prefix}-${randomUUID()}`,
       now: () => new Date().toISOString(),
       workspace: {
@@ -3319,7 +3356,7 @@ export class WorkspaceRuntimeRegistry {
     };
   }
 
-  private acquireAppLogFacade(cwd: string): StateAppLogsFacade {
+  private acquireAppLogFacade(workspaceId: string, cwd: string): StateAppLogsFacade {
     const existing = this.sharedAppLogFacades.get(cwd);
     if (existing) {
       existing.refCount += 1;
@@ -3332,7 +3369,9 @@ export class WorkspaceRuntimeRegistry {
       sanitizeWorkspaceRuntimeStorageKey(cwd),
     );
     const appLogs = createStateAppLogsFacade({
-      databasePath: join(runtimeDir, "app-logs-v1.sqlite"),
+      databasePath: join(runtimeDir, APP_LOG_DATABASE_FILENAME),
+      digest: stateDigest,
+      workspaceId,
       now: () => new Date().toISOString(),
     });
     this.sharedAppLogFacades.set(cwd, {
@@ -3342,6 +3381,16 @@ export class WorkspaceRuntimeRegistry {
     return appLogs;
   }
 
+  private acquireAppGlobalAppLogFacade(): StateAppLogsFacade {
+    if (this.appGlobalAppLogFacade) return this.appGlobalAppLogFacade;
+    this.appGlobalAppLogFacade = createStateAppLogsFacade({
+      databasePath: join(this.agentDir, APP_LOG_DATABASE_FILENAME),
+      digest: stateDigest,
+      now: () => new Date().toISOString(),
+    });
+    return this.appGlobalAppLogFacade;
+  }
+
   private releaseAppLogFacade(cwd: string): void {
     const existing = this.sharedAppLogFacades.get(cwd);
     if (!existing) return;
@@ -3349,6 +3398,11 @@ export class WorkspaceRuntimeRegistry {
     if (existing.refCount > 0) return;
     this.sharedAppLogFacades.delete(cwd);
     existing.appLogs.close();
+  }
+
+  private releaseAppGlobalAppLogFacade(): void {
+    this.appGlobalAppLogFacade?.close();
+    this.appGlobalAppLogFacade = null;
   }
 }
 
