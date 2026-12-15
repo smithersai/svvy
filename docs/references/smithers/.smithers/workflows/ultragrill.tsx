@@ -1,7 +1,7 @@
 // smithers-source: authored
 // smithers-display-name: UltraGrill
-/** @jsxImportSource smthrs */
-import { createSmithers, Loop, Parallel, Task, WaitForEvent } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers, Loop, Parallel, Task, WaitForEvent } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { agents } from "../agents";
 

@@ -2,7 +2,7 @@ import {
   SyncClient,
   createSmithersGatewayTransport,
   type SyncTransport,
-} from "@smthrs/gateway-client";
+} from "@smithers-orchestrator/gateway-client";
 import { handleAuthRequired } from "../auth/authClient";
 import { getGatewayClient } from "../gateway/gatewayClient";
 

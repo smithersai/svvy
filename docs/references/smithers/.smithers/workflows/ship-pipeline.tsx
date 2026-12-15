@@ -1,7 +1,7 @@
 // smithers-source: authored
 // smithers-display-name: Ship Pipeline
-/** @jsxImportSource smthrs */
-import { createSmithers, Sequence } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers, Sequence } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { agents } from "../agents";
 import { VerifiableGoals, goalsSchema, writtenSchema } from "../components/VerifiableGoals";

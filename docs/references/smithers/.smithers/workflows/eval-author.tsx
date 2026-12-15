@@ -3,8 +3,8 @@
 // smithers-display-name: Eval Author
 // smithers-description: Turn acceptance criteria into eval fixtures (JSONL cases + rubric) wired to smithers eval.
 // smithers-tags: quality, evals
-/** @jsxImportSource smthrs */
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { agents } from "../agents";
 import DerivePrompt from "../prompts/eval-author-derive.mdx";

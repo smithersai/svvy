@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
-import { getDefinedToolMetadata } from "@smthrs/engine/getDefinedToolMetadata";
+import { getDefinedToolMetadata } from "@smithers-orchestrator/engine/getDefinedToolMetadata";
 
 type ApprovalRow = {
   run_id: string;

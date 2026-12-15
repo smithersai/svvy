@@ -2,7 +2,7 @@ import type {
 	SandboxProvider,
 	SandboxProviderRequest,
 	SandboxProviderResult,
-} from "smthrs/sandbox";
+} from "smithers-orchestrator/sandbox";
 
 type FreestyleFile = {
 	content: string;

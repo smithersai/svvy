@@ -1,9 +1,9 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { describe, expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import { z } from "zod";
 import { Effect } from "effect";
-import { Workflow, Task, runWorkflow } from "smthrs";
+import { Workflow, Task, runWorkflow } from "smithers-orchestrator";
 import { createTestSmithers } from "../../smithers/tests/helpers.js";
 
 function outputShape() {

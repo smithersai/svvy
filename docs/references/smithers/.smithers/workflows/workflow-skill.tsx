@@ -1,9 +1,9 @@
 // smithers-source: seeded
 // smithers-display-name: Workflow Skill
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { agents } from "../agents";
 import WorkflowSkillPrompt from "../prompts/workflow-skill.mdx";

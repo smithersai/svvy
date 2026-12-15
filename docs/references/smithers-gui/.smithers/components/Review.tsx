@@ -1,6 +1,6 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
-import { Parallel, Task, type AgentLike } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Parallel, Task, type AgentLike } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import ReviewPrompt from "../prompts/review.mdx";
 

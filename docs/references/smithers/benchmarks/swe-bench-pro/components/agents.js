@@ -1,4 +1,4 @@
-import { ClaudeCodeAgent, CodexAgent } from "smthrs";
+import { ClaudeCodeAgent, CodexAgent } from "smithers-orchestrator";
 
 /**
  * Bash command prefixes the coding agents may run inside a repo checkout. Kept

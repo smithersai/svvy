@@ -1,1 +1,1 @@
-export * from "@smthrs/openapi";
+export * from "@smithers-orchestrator/openapi";

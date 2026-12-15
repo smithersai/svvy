@@ -1,6 +1,6 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { resolve } from "node:path";
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import type { z } from "zod";
 
 import { agentsForRepo } from "../components/agents";

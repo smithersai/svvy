@@ -1,6 +1,6 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
-import { Loop } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Loop } from "smithers-orchestrator";
 
 export type LoopUntilScoredProps = {
   idPrefix: string;

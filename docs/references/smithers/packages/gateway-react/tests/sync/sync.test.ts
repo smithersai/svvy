@@ -18,7 +18,7 @@ import {
   type SyncStreamFrame,
   type SyncStreamOptions,
   type SyncTransport,
-} from "@smthrs/gateway-client";
+} from "@smithers-orchestrator/gateway-client";
 import {
   SyncProvider,
   useGatewayQuery,

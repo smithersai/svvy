@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: smthrs
+  name: smithers-orchestrator
   namespace: smithers-system
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: smthrs
+      app: smithers-orchestrator
   template:
     metadata:
       labels:
-        app: smthrs
+        app: smithers-orchestrator
     spec:
       containers:
         - name: orchestrator
-          image: smthrs:latest
+          image: smithers-orchestrator:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: gateway
@@ -64,11 +64,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: smthrs
+  name: smithers-orchestrator
   namespace: smithers-system
 spec:
   selector:
-    app: smthrs
+    app: smithers-orchestrator
   ports:
     - name: gateway
       port: 3000

@@ -1,5 +1,5 @@
 // smithers-display-name: Smithers Studio Parity Swarm
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import {
   AntigravityAgent,
   ClaudeCodeAgent,
@@ -13,7 +13,7 @@ import {
   Worktree,
   createSmithers,
   type AgentLike,
-} from "smthrs";
+} from "smithers-orchestrator";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { z } from "zod/v4";

@@ -1,1 +1,1 @@
-export * from "@smthrs/control-plane";
+export * from "@smithers-orchestrator/control-plane";

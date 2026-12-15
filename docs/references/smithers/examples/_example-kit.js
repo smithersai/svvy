@@ -1,4 +1,4 @@
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod";
 export const approvalSchema = z.object({
     approved: z.boolean(),

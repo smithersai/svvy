@@ -1,10 +1,10 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { z } from "zod";
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { Gateway } from "../src/gateway.js";
 
 /**

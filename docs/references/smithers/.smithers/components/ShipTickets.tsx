@@ -1,6 +1,6 @@
 // smithers-source: authored
-/** @jsxImportSource smthrs */
-import { Sequence, Task, Worktree, type AgentLike } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Sequence, Task, Worktree, type AgentLike } from "smithers-orchestrator";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { z } from "zod/v4";

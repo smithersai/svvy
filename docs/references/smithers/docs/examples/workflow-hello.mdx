@@ -12,9 +12,9 @@ Demonstrates literal output with no AI agent. For a hello-world workflow that us
 ## Source
 
 ```tsx
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 // workflows/hello.tsx
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod";
 
 const { Workflow, Task, smithers, outputs } = createSmithers({
@@ -40,7 +40,7 @@ export default smithers((ctx) => (
 ## Running
 
 ```bash
-bunx smthrs up workflows/hello.tsx --input '{"name": "World"}'
+bunx smithers-orchestrator up workflows/hello.tsx --input '{"name": "World"}'
 ```
 
 ```

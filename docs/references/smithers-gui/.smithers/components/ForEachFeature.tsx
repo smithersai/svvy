@@ -1,6 +1,6 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
-import { Parallel, Sequence, Task, type AgentLike } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Parallel, Sequence, Task, type AgentLike } from "smithers-orchestrator";
 import { z } from "zod/v4";
 
 export const forEachFeatureResultSchema = z.object({

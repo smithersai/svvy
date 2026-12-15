@@ -1,3 +1,3 @@
-import { mdxPlugin } from "smthrs";
+import { mdxPlugin } from "smithers-orchestrator";
 
 mdxPlugin();

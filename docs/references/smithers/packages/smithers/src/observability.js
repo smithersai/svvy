@@ -1,1 +1,1 @@
-export * from "@smthrs/observability";
+export * from "@smithers-orchestrator/observability";

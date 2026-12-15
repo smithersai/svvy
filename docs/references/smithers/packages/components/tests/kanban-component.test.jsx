@@ -1,6 +1,6 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { describe, expect, test } from "bun:test";
-import { Kanban, runWorkflow } from "smthrs";
+import { Kanban, runWorkflow } from "smithers-orchestrator";
 import { createTestSmithers } from "./helpers.js";
 import { z } from "zod";
 import { Effect } from "effect";

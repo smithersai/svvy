@@ -1,4 +1,4 @@
-import { ClaudeCodeAgent, PiAgent } from "smthrs";
+import { ClaudeCodeAgent, PiAgent } from "smithers-orchestrator";
 
 type AgentArgs = {
   prompt?: string;

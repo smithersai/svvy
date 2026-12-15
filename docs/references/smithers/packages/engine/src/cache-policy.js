@@ -1,7 +1,7 @@
-import { nowMs } from "@smthrs/scheduler/nowMs";
+import { nowMs } from "@smithers-orchestrator/scheduler/nowMs";
 
 /**
- * @typedef {import("@smthrs/graph/TaskDescriptor").TaskDescriptor} TaskDescriptor
+ * @typedef {import("@smithers-orchestrator/graph/TaskDescriptor").TaskDescriptor} TaskDescriptor
  */
 
 /**

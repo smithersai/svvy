@@ -1,6 +1,6 @@
 import { createSmithers } from "../index.js";
 import { z } from "zod";
-import type { AgentLike } from "@smthrs/agents";
+import type { AgentLike } from "@smithers-orchestrator/agents";
 
 const agent = {
   generate: async () => ({ ok: true }),

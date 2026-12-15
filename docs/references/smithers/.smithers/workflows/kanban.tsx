@@ -1,6 +1,6 @@
 // smithers-display-name: Kanban
-/** @jsxImportSource smthrs */
-import { createSmithers, Sequence, Parallel, Worktree } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers, Sequence, Parallel, Worktree } from "smithers-orchestrator";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { z } from "zod/v4";

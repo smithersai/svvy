@@ -1,6 +1,6 @@
-import { Sequence } from "smthrs";
+import { Sequence } from "smithers-orchestrator";
 import { createExampleSmithers } from "./_example-kit.js";
-import { KimiAgent } from "smthrs";
+import { KimiAgent } from "smithers-orchestrator";
 import { z } from "zod";
 import AnalysisPrompt from "./prompts/kimi-example/analysis.mdx";
 import ReportPrompt from "./prompts/kimi-example/report.mdx";

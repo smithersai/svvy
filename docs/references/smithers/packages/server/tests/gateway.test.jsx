@@ -1,4 +1,4 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { createHmac } from "node:crypto";
 import { rmSync } from "node:fs";
@@ -6,9 +6,9 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { WebSocket } from "ws";
 import { z } from "zod";
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { Gateway } from "../src/gateway.js";
-import { SmithersDb } from "@smthrs/db/adapter";
+import { SmithersDb } from "@smithers-orchestrator/db/adapter";
 import { sleep } from "../../smithers/tests/helpers.js";
 /**
  * @param {Record<string, unknown>} value

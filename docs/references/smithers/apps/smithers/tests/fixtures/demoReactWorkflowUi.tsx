@@ -20,7 +20,7 @@ import {
   useGatewayActions,
   useGatewayNodeOutput,
   useGatewayRun,
-} from "smthrs/gateway-react";
+} from "smithers-orchestrator/gateway-react";
 
 function runIdFromUrl(): string | undefined {
   if (typeof location === "undefined") return undefined;

@@ -1,6 +1,6 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
-import { Task } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Task } from "smithers-orchestrator";
 import { z } from "zod/v4";
 
 export const commandProbeOutputSchema = z.looseObject({

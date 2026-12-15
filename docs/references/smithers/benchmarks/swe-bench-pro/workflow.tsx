@@ -1,5 +1,5 @@
-/** @jsxImportSource smthrs */
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod";
 
 import { implementerAgent, reviewerAgent } from "./components/agents.js";

@@ -1,12 +1,12 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import {
   Sequence,
   Task,
   type AgentLike,
   type OutputTarget,
-} from "smthrs";
-import type { ScorersMap } from "@smthrs/scorers";
+} from "smithers-orchestrator";
+import type { ScorersMap } from "@smithers-orchestrator/scorers";
 import { LoopUntilScored } from "../LoopUntilScored";
 import ExtractPromptInstructions from "../../prompts/extract-prompt.mdx";
 import type { CachedPrompt, Stakes } from "./PromptCache";

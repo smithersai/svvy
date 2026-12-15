@@ -1,7 +1,7 @@
 // smithers-source: authored
 // smithers-display-name: Dynamic Task Demo
-/** @jsxImportSource smthrs */
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod/v4";
 
 const inputSchema = z.object({

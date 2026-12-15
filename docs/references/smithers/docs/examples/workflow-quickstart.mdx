@@ -1,20 +1,20 @@
 ---
 title: "Workflow Quickstart"
-description: "A two-agent sequential smthrs workflow where a planner task feeds a briefing task through persisted structured output."
+description: "A two-agent sequential smithers-orchestrator workflow where a planner task feeds a briefing task through persisted structured output."
 ---
 
 # Workflow Quickstart
 
 <Note>
-Standalone `smthrs` quickstart example. A planner task feeds a briefing task through persisted workflow output.
+Standalone `smithers-orchestrator` quickstart example. A planner task feeds a briefing task through persisted workflow output.
 </Note>
 
 ## Source
 
 ```tsx
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 // workflows/quickstart.tsx
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { ToolLoopAgent as Agent, Output } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { z } from "zod";
@@ -73,7 +73,7 @@ Write a brief based on the plan. The "stepCount" must equal the number of steps.
 ## Running
 
 ```bash
-bunx smthrs up workflows/quickstart.tsx --input '{"goal": "Build a CLI tool for managing dotfiles"}'
+bunx smithers-orchestrator up workflows/quickstart.tsx --input '{"goal": "Build a CLI tool for managing dotfiles"}'
 ```
 
 ```

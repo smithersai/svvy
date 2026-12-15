@@ -1,1 +1,1 @@
-export * from "@smthrs/server";
+export * from "@smithers-orchestrator/server";

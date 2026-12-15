@@ -7,4 +7,4 @@ export {
   getToolContext,
   getToolIdempotencyKey,
   nextToolSeq,
-} from "@smthrs/tool-context";
+} from "@smithers-orchestrator/tool-context";

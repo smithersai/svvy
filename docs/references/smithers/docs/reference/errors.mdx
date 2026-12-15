@@ -15,12 +15,12 @@ import {
   isKnownSmithersErrorCode,
   isSmithersError,
   knownSmithersErrorCodes,
-} from "smthrs";
+} from "smithers-orchestrator";
 import type {
   KnownSmithersErrorCode,
   SmithersError,
   SmithersErrorCode,
-} from "smthrs";
+} from "smithers-orchestrator";
 ```
 
 Every built-in `SmithersErrorInstance` carries three pieces of documentation metadata:
@@ -49,7 +49,7 @@ Use `KnownSmithersErrorCode` for an exhaustive switch over built-in Smithers cod
 
 ```ts
 import { Effect } from "effect";
-import { runWorkflow } from "smthrs";
+import { runWorkflow } from "smithers-orchestrator";
 
 try {
   await Effect.runPromise(runWorkflow(workflow, { input: {} }));

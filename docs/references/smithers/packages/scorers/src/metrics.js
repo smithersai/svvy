@@ -3,4 +3,4 @@ export {
     scorersFailed,
     scorersFinished,
     scorersStarted,
-} from "@smthrs/observability/metrics";
+} from "@smithers-orchestrator/observability/metrics";

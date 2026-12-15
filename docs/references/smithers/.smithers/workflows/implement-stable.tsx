@@ -1,7 +1,7 @@
 // smithers-source: user
 // smithers-display-name: Implement Stable
-/** @jsxImportSource smthrs */
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { providers } from "../agents";
 import { ValidationLoop, implementOutputSchema, validateOutputSchema } from "../components/ValidationLoop";

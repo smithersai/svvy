@@ -1,4 +1,4 @@
-import { SmithersError } from "@smthrs/errors/SmithersError";
+import { SmithersError } from "@smithers-orchestrator/errors/SmithersError";
 
 /**
  * Parse a JSON column persisted in a snapshot row, converting a malformed

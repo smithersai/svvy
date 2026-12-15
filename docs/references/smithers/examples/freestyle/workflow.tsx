@@ -1,5 +1,5 @@
-/** @jsxImportSource smthrs */
-import { Sandbox, Workflow } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Sandbox, Workflow } from "smithers-orchestrator";
 import { z } from "zod";
 import { createExampleSmithers } from "../_example-kit.js";
 import {

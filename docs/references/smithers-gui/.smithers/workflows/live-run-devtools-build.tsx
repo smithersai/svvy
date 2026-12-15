@@ -1,12 +1,12 @@
 // smithers-source: seeded
 // smithers-display-name: Live Run DevTools Build
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import {
   ClaudeCodeAgent,
   CodexAgent,
   Parallel,
   createSmithers,
-} from "smthrs";
+} from "smithers-orchestrator";
 import { reviewOutputSchema } from "../components/Review";
 import { implementOutputSchema } from "../components/ValidationLoop";
 import ImplementPrompt from "../prompts/implement.mdx";

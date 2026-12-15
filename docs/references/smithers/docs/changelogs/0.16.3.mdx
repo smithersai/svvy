@@ -1,19 +1,19 @@
 # 0.16.3
 
 Patch release: declare the missing `@mdx-js/esbuild` runtime dependency
-in `smthrs` so a fresh `bunx smthrs init`
+in `smithers-orchestrator` so a fresh `bunx smithers-orchestrator init`
 can actually start the CLI.
 
 ---
 
 ## Fixes
 
-- **`smthrs` now declares `@mdx-js/esbuild`** as a direct
+- **`smithers-orchestrator` now declares `@mdx-js/esbuild`** as a direct
   dependency. `src/mdx-plugin.js` imports `@mdx-js/esbuild` but the
   package wasn't listed in `packages/smithers/package.json`, so a clean
-  `bunx smthrs@latest init` produced an unresolvable
+  `bunx smithers-orchestrator@latest init` produced an unresolvable
   `Cannot find module '@mdx-js/esbuild'` as soon as the CLI loaded
-  (`@smthrs/cli` re-exports `mdxPlugin` at startup).
+  (`@smithers-orchestrator/cli` re-exports `mdxPlugin` at startup).
 
 ## Features
 

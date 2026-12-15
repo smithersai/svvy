@@ -8,13 +8,13 @@ description: Create or update agent-facing skill docs from local workflows.
 For deterministic, no-agent generation, use the CLI command:
 
 ```bash
-bunx smthrs workflow skills
+bunx smithers-orchestrator workflow skills
 ```
 
 To generate skill docs through the agent (with prompt-driven customization), use:
 
 ```bash
-bunx smthrs workflow run workflow-skill --input '{"workflow":"mission"}'
+bunx smithers-orchestrator workflow run workflow-skill --input '{"workflow":"mission"}'
 ```
 
 ## Inputs
@@ -37,14 +37,14 @@ bunx smthrs workflow run workflow-skill --input '{"workflow":"mission"}'
 Generate one skill:
 
 ```bash
-bunx smthrs workflow run workflow-skill \
+bunx smithers-orchestrator workflow run workflow-skill \
   --input '{"workflow":"mission","output":".smithers/skills/mission.md"}'
 ```
 
 Generate skills for every local workflow:
 
 ```bash
-bunx smthrs workflow run workflow-skill \
+bunx smithers-orchestrator workflow run workflow-skill \
   --input '{"workflow":"all","output":".smithers/skills"}'
 ```
 

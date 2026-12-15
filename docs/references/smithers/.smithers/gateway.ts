@@ -1,4 +1,4 @@
-import { Gateway, mdxPlugin } from "smthrs";
+import { Gateway, mdxPlugin } from "smithers-orchestrator";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, readFileSync, readdirSync } from "node:fs";

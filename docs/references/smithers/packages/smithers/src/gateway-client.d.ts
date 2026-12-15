@@ -1,1 +1,1 @@
-export * from "@smthrs/gateway-client";
+export * from "@smithers-orchestrator/gateway-client";

@@ -1,5 +1,5 @@
 // smithers-display-name: RoadmapBench
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 //
 // RoadmapBench-on-smithers: a multi-agent, long-horizon software-development
 // workflow that mixes Claude Opus 4.8 and Codex 5.5 to implement a real
@@ -24,7 +24,7 @@ import {
   Task,
   createScorer,
   createSmithers,
-} from "smthrs";
+} from "smithers-orchestrator";
 import { z } from "zod/v4";
 
 const HARNESS = join(

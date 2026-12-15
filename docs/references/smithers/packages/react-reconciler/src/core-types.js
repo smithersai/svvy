@@ -1,1 +1,1 @@
-export * from "@smthrs/graph";
+export * from "@smithers-orchestrator/graph";

@@ -1,6 +1,6 @@
 // smithers-source: seeded
-/** @jsxImportSource smthrs */
-import { Sequence, Loop, Task, type AgentLike } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { Sequence, Loop, Task, type AgentLike } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import ImplementPrompt from "../prompts/implement.mdx";
 import ValidatePrompt from "../prompts/validate.mdx";

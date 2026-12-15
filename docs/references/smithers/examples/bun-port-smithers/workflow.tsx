@@ -1,6 +1,6 @@
-/** @jsxImportSource smthrs */
-import { ApprovalGate, HumanTask, Subflow, type SmithersWorkflow } from "@smthrs/components";
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { ApprovalGate, HumanTask, Subflow, type SmithersWorkflow } from "@smithers-orchestrator/components";
+import { createSmithers } from "smithers-orchestrator";
 import type { z } from "zod";
 
 import {

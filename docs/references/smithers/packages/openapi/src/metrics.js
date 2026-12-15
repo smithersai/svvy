@@ -2,4 +2,4 @@ export {
     openApiToolCallsTotal,
     openApiToolCallErrorsTotal,
     openApiToolDuration,
-} from "@smthrs/observability/metrics";
+} from "@smithers-orchestrator/observability/metrics";

@@ -1,10 +1,10 @@
 import { Effect } from "effect";
-import { revertToJjPointer } from "@smthrs/vcs/jj";
+import { revertToJjPointer } from "@smithers-orchestrator/vcs/jj";
 import * as BunContext from "@effect/platform-bun/BunContext";
-import { nowMs } from "@smthrs/scheduler/nowMs";
+import { nowMs } from "@smithers-orchestrator/scheduler/nowMs";
 /** @typedef {import("./RevertOptions.ts").RevertOptions} RevertOptions */
 /** @typedef {import("./RevertResult.ts").RevertResult} RevertResult */
-/** @typedef {import("@smthrs/db/adapter").SmithersDb} SmithersDb */
+/** @typedef {import("@smithers-orchestrator/db/adapter").SmithersDb} SmithersDb */
 
 /**
  * @param {SmithersDb} adapter

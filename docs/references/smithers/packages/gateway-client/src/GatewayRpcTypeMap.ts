@@ -26,7 +26,7 @@ import type {
   SubmitApprovalResponse,
   SubmitSignalRequest,
   GetRunRequest,
-} from "@smthrs/gateway/rpc";
+} from "@smithers-orchestrator/gateway/rpc";
 
 export type GatewayRpcRequestMap = {
   launchRun: LaunchRunRequest;

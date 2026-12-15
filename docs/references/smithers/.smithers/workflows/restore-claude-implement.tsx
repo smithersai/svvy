@@ -1,7 +1,7 @@
 // smithers-source: user
 // smithers-display-name: Restore Claude Implement Agents
-/** @jsxImportSource smthrs */
-import { createSmithers } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers } from "smithers-orchestrator";
 import { z } from "zod/v4";
 
 const restoreSchema = z.object({

@@ -44,6 +44,6 @@ Examples:
 
 ## Pointers
 
-- npm: smthrs
+- npm: smithers-orchestrator
 - github: github.com/smithersai/smithers
 - changelogs: docs/changelogs/ on the site (not duplicated in llms files)

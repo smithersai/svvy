@@ -2,4 +2,4 @@ export {
     smithersMemoryFacts,
     smithersMemoryThreads,
     smithersMemoryMessages,
-} from "@smthrs/db/internal-schema";
+} from "@smithers-orchestrator/db/internal-schema";

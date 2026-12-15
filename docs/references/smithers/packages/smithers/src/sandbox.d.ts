@@ -1,1 +1,1 @@
-export * from "@smthrs/sandbox";
+export * from "@smithers-orchestrator/sandbox";

@@ -1,5 +1,5 @@
 {
-  "name": "@smthrs/claw-eval-gateway",
+  "name": "@smithers-orchestrator/claw-eval-gateway",
   "version": "0.0.0",
   "private": true,
   "type": "module",

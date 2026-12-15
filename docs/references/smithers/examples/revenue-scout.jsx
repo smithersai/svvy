@@ -7,11 +7,11 @@
  * Use cases: upsell detection, expansion signals, churn-risk flagging,
  * cross-sell identification, renewal timing.
  */
-import { Sequence } from "smthrs";
+import { Sequence } from "smithers-orchestrator";
 import { createExampleSmithers } from "./_example-kit.js";
 import { ToolLoopAgent as Agent } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
-import { read, bash, grep } from "smthrs/tools";
+import { read, bash, grep } from "smithers-orchestrator/tools";
 import { z } from "zod";
 import ClassifyPrompt from "./prompts/revenue-scout/classify.mdx";
 import ExtractPrompt from "./prompts/revenue-scout/extract.mdx";

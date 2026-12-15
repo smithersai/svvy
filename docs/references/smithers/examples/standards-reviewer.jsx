@@ -5,11 +5,11 @@
  *
  * Shape: PR diff → standards loader → reviewer agent → review output.
  */
-import { Sequence } from "smthrs";
+import { Sequence } from "smithers-orchestrator";
 import { createExampleSmithers } from "./_example-kit.js";
 import { ToolLoopAgent as Agent } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
-import { read, bash, grep } from "smthrs/tools";
+import { read, bash, grep } from "smithers-orchestrator/tools";
 import { z } from "zod";
 import LoadStandardsPrompt from "./prompts/standards-reviewer/load-standards.mdx";
 import ReviewDiffPrompt from "./prompts/standards-reviewer/review-diff.mdx";

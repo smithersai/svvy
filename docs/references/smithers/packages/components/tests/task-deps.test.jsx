@@ -1,10 +1,10 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { describe, expect, test } from "bun:test";
-import { SmithersCtx } from "@smthrs/react-reconciler/context";
-import { renderFrame, runWorkflow } from "smthrs";
+import { SmithersCtx } from "@smithers-orchestrator/react-reconciler/context";
+import { renderFrame, runWorkflow } from "smithers-orchestrator";
 import { createTestSmithers } from "./helpers.js";
 import { z } from "zod";
-import { createSmithers } from "smthrs";
+import { createSmithers } from "smithers-orchestrator";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

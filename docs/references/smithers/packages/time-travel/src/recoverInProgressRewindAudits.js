@@ -1,6 +1,6 @@
 import { resolveRewindAuditClient } from "./resolveRewindAuditClient.js";
 
-/** @typedef {import("@smthrs/db/adapter").SmithersDb} SmithersDb */
+/** @typedef {import("@smithers-orchestrator/db/adapter").SmithersDb} SmithersDb */
 
 /**
  * On startup, find rewind audit rows left in `in_progress` by a prior crash,

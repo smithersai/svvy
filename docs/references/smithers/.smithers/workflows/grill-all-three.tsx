@@ -1,7 +1,7 @@
 // smithers-source: seeded
 // smithers-display-name: Grill All Three
-/** @jsxImportSource smthrs */
-import { createSmithers, Loop, Sequence } from "smthrs";
+/** @jsxImportSource smithers-orchestrator */
+import { createSmithers, Loop, Sequence } from "smithers-orchestrator";
 import { z } from "zod/v4";
 import { agents } from "../agents";
 import { grillOutputSchema } from "../components/GrillMe";

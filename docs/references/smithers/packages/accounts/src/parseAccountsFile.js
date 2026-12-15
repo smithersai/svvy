@@ -1,4 +1,4 @@
-import { SmithersError } from "@smthrs/errors/SmithersError";
+import { SmithersError } from "@smithers-orchestrator/errors/SmithersError";
 
 const VALID_PROVIDERS = new Set([
     "claude-code",

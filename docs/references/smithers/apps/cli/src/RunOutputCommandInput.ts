@@ -1,4 +1,4 @@
-import type { SmithersDb } from "@smthrs/db/adapter";
+import type { SmithersDb } from "@smithers-orchestrator/db/adapter";
 
 export type RunOutputCommandInput = {
     adapter: SmithersDb;

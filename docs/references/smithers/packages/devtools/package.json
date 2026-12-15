@@ -1,5 +1,5 @@
 {
-  "name": "@smthrs/devtools",
+  "name": "@smithers-orchestrator/devtools",
   "version": "0.23.0",
   "description": "Devtools and debugging utilities for Smithers workflow inspection",
   "type": "module",

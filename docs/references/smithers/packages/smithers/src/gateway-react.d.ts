@@ -1,1 +1,1 @@
-export * from "@smthrs/gateway-react";
+export * from "@smithers-orchestrator/gateway-react";

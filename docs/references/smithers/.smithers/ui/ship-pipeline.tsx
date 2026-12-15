@@ -7,7 +7,7 @@ import {
   useGatewayRun,
   useGatewayRunEvents,
   useGatewayRuns,
-} from "smthrs/gateway-react";
+} from "smithers-orchestrator/gateway-react";
 
 const WORKFLOW_KEY = "ship-pipeline";
 

@@ -8,9 +8,9 @@ description: A minimal workflow with a single agent task that generates a greeti
 ## Workflow Definition
 
 ```tsx
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 // hello-world.tsx
-import { createSmithers, Sequence } from "smthrs";
+import { createSmithers, Sequence } from "smithers-orchestrator";
 import { ToolLoopAgent as Agent } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { z } from "zod";
@@ -40,7 +40,7 @@ export default smithers((ctx) => (
 ## Running
 
 ```bash
-bunx smthrs up hello-world.tsx --input '{}'
+bunx smithers-orchestrator up hello-world.tsx --input '{}'
 ```
 
 ```

@@ -1,1 +1,1 @@
-export * from "@smthrs/memory";
+export * from "@smithers-orchestrator/memory";

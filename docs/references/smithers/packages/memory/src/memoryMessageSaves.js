@@ -1,1 +1,1 @@
-export { memoryMessageSaves } from "@smthrs/observability/metrics";
+export { memoryMessageSaves } from "@smithers-orchestrator/observability/metrics";

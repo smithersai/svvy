@@ -1,4 +1,4 @@
-/** @jsxImportSource smthrs */
+/** @jsxImportSource smithers-orchestrator */
 import { describe, expect, test } from "bun:test";
 import { dirname } from "node:path";
 import {
@@ -6,9 +6,9 @@ import {
     Workflow,
     runWorkflow,
     approvalDecisionSchema,
-} from "smthrs";
+} from "smithers-orchestrator";
 import { approveNode } from "../src/approvals.js";
-import { SmithersDb } from "@smthrs/db/adapter";
+import { SmithersDb } from "@smithers-orchestrator/db/adapter";
 import { createTestSmithers } from "../../smithers/tests/helpers.js";
 import { Effect } from "effect";
 
