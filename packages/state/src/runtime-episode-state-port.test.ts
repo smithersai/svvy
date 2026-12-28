@@ -72,25 +72,23 @@ describe("RuntimeEpisodeStatePort", () => {
             summary: "Record a thread report.",
           });
           const artifactState = yield* RuntimeArtifactStatePort;
-          const artifact = (
-            yield* artifactState.recordArtifactMetadata({
+          const artifact = (yield* artifactState.recordArtifactMetadata({
+            workspaceSessionId,
+            threadId: thread.id as ThreadId,
+            sourceCommandId: command.id as CommandId,
+            kind: "text",
+            name: `${command.id}.md`,
+            storedPath: join(
+              workspace.artifactDir,
               workspaceSessionId,
-              threadId: thread.id as ThreadId,
-              sourceCommandId: command.id as CommandId,
-              kind: "text",
-              name: `${command.id}.md`,
-              storedPath: join(
-                workspace.artifactDir,
-                workspaceSessionId,
-                `${command.id}.md`,
-              ) as never,
-              mimeType: "text/markdown",
-              byteSize: Buffer.byteLength("# Runtime episode report\n"),
-              sha256: testDigest.sha256Hex("# Runtime episode report\n"),
-              immutable: false,
-              materializationStatus: "ready",
-            })
-          ).value;
+              `${command.id}.md`,
+            ) as never,
+            mimeType: "text/markdown",
+            byteSize: Buffer.byteLength("# Runtime episode report\n"),
+            sha256: testDigest.sha256Hex("# Runtime episode report\n"),
+            immutable: false,
+            materializationStatus: "ready",
+          })).value;
           const artifactId = artifact.artifactId as ArtifactId;
           void artifactId;
 
@@ -163,18 +161,18 @@ describe("RuntimeEpisodeStatePort", () => {
           ]);
         }).pipe(
           Effect.provide(
-              layerRuntimeEpisodeStatePort.pipe(
-                Layer.provideMerge(
-                  layerRuntimeArtifactStatePort.pipe(
-                    Layer.provideMerge(
-                      layerStructuredSessionState({
-                  workspace,
-                  digest: testDigest,
-                      }),
-                    ),
+            layerRuntimeEpisodeStatePort.pipe(
+              Layer.provideMerge(
+                layerRuntimeArtifactStatePort.pipe(
+                  Layer.provideMerge(
+                    layerStructuredSessionState({
+                      workspace,
+                      digest: testDigest,
+                    }),
                   ),
                 ),
               ),
+            ),
           ),
         ),
       ),

@@ -1,6 +1,14 @@
 /** @jsxImportSource smithers-orchestrator */
 
-import { Loop, Parallel, PiAgent, Sequence, Task, Worktree, openSmithersBackend } from "smithers-orchestrator";
+import {
+  Loop,
+  Parallel,
+  PiAgent,
+  Sequence,
+  Task,
+  Worktree,
+  openSmithersBackend,
+} from "smithers-orchestrator";
 import { resolve } from "node:path";
 import { z } from "zod";
 import { createCodexAgent, parsePositiveInt, type CodexSandbox } from "../components/codex";
@@ -14,8 +22,18 @@ const inputSchema = z.object({
   referenceWorktree: z.string().optional(),
   packageIds: z.array(z.string()).optional(),
   maxPackageConcurrency: z.number().int().positive().default(10),
-  taskTimeoutMs: z.number().int().positive().default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_TASK_TIMEOUT_MS, 3 * 60 * 60 * 1000)),
-  reviewTimeoutMs: z.number().int().positive().default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_REVIEW_TIMEOUT_MS, 90 * 60 * 1000)),
+  taskTimeoutMs: z
+    .number()
+    .int()
+    .positive()
+    .default(
+      parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_TASK_TIMEOUT_MS, 3 * 60 * 60 * 1000),
+    ),
+  reviewTimeoutMs: z
+    .number()
+    .int()
+    .positive()
+    .default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_REVIEW_TIMEOUT_MS, 90 * 60 * 1000)),
   maxReviewIterations: z.number().int().positive().default(4),
   maxFinalIterations: z.number().int().positive().default(6),
 });
@@ -141,74 +159,157 @@ const packages: WorkPackage[] = [
     title: "Core schemas and package boundaries",
     featureIds: ["effect-package-architecture"],
     progressSections: ["Current Baseline", "0A. Effect Package Architecture"],
-    scope: "@svvy/core public schemas, branded ids, errors, generated declarations, boundary ledgers, forbidden imports, and package-owned Effect service contracts. Do not implement package-private behavior in core.",
+    scope:
+      "@svvy/core public schemas, branded ids, errors, generated declarations, boundary ledgers, forbidden imports, and package-owned Effect service contracts. Do not implement package-private behavior in core.",
   },
   {
     id: "state-services",
     title: "Durable state services and read models",
-    featureIds: ["structured-session-state", "durable-artifact-storage", "session-summary-read-models", "app-logs-surface"],
-    progressSections: ["0A. Effect Package Architecture", "1. Structured Session State", "19. App Logs Surface"],
-    scope: "@svvy/state repositories, SQLite-backed durable facts, queue/wait/command/artifact/log/session read models, invalidations, transactional invariants, redaction, and package API tests against real state layers.",
+    featureIds: [
+      "structured-session-state",
+      "durable-artifact-storage",
+      "session-summary-read-models",
+      "app-logs-surface",
+    ],
+    progressSections: [
+      "0A. Effect Package Architecture",
+      "1. Structured Session State",
+      "19. App Logs Surface",
+    ],
+    scope:
+      "@svvy/state repositories, SQLite-backed durable facts, queue/wait/command/artifact/log/session read models, invalidations, transactional invariants, redaction, and package API tests against real state layers.",
   },
   {
     id: "runtime-composition",
     title: "Runtime composition and source coordination",
-    featureIds: ["source-invalidation", "workspace-runtime-recovery", "multi-workspace-runtime", "context-budget-observability"],
-    progressSections: ["0. Source Invalidation", "16. Recovery And Test Coverage", "17. Context Budget Observability"],
-    scope: "@svvy/runtime layer composition, app-global and workspace runtime scopes, source coordinators, invalidation, recovery claims and leases, published notifications, context budgets, and package-safe bootstrap seams.",
+    featureIds: [
+      "source-invalidation",
+      "workspace-runtime-recovery",
+      "multi-workspace-runtime",
+      "context-budget-observability",
+    ],
+    progressSections: [
+      "0. Source Invalidation",
+      "16. Recovery And Test Coverage",
+      "17. Context Budget Observability",
+    ],
+    scope:
+      "@svvy/runtime layer composition, app-global and workspace runtime scopes, source coordinators, invalidation, recovery claims and leases, published notifications, context budgets, and package-safe bootstrap seams.",
   },
   {
     id: "commands-tools",
     title: "Commands, tools, and execute_typescript lifecycle",
-    featureIds: ["execute-typescript-surface", "live-tool-projection", "request-user-input", "turn-command-state", "true-system-prompt-channel"],
+    featureIds: [
+      "execute-typescript-surface",
+      "live-tool-projection",
+      "request-user-input",
+      "turn-command-state",
+      "true-system-prompt-channel",
+    ],
     progressSections: ["2. `execute_typescript`", "3. Turn Decisions And Delegation"],
-    scope: "Complete actor-local generated facades, shell/apply-patch/execute_typescript/request-input command lifecycles, nested tool children, approvals, cancellation, timeout, oversized output, crash recovery, projection, and real package integration tests.",
+    scope:
+      "Complete actor-local generated facades, shell/apply-patch/execute_typescript/request-input command lifecycles, nested tool children, approvals, cancellation, timeout, oversized output, crash recovery, projection, and real package integration tests.",
   },
   {
     id: "sandbox-pi-runtime",
     title: "Sandbox and pi-backed actor runtime",
     featureIds: ["desktop-shell", "multi-surface-runtime"],
     progressSections: ["0A. Effect Package Architecture", "2. `execute_typescript`"],
-    scope: "@svvy/sandbox native helper and policy enforcement plus @svvy/pi-adapter actor/session behavior. Preserve pi ownership of interaction. Verify real package composition, process lifecycle, streaming, abort, and failure behavior without alternate shells or test-only runtime paths.",
+    scope:
+      "@svvy/sandbox native helper and policy enforcement plus @svvy/pi-adapter actor/session behavior. Preserve pi ownership of interaction. Verify real package composition, process lifecycle, streaming, abort, and failure behavior without alternate shells or test-only runtime paths.",
   },
   {
     id: "threads-queues-recovery",
     title: "Handler threads, queued messages, waits, and episodes",
-    featureIds: ["session-threads", "durable-episodes", "session-wait-state", "queued-surface-messages", "structured-session-state"],
-    progressSections: ["4. Handler Threads", "13A. Queued Surface Messages", "16. Recovery And Test Coverage"],
-    scope: "Thread start/follow-up/report/episode contracts, handler-local continuation, FIFO surface queues, blocking input and timer persistence, ownership, cancellation, crash/restart recovery, and runtime-state integration tests through package APIs.",
+    featureIds: [
+      "session-threads",
+      "durable-episodes",
+      "session-wait-state",
+      "queued-surface-messages",
+      "structured-session-state",
+    ],
+    progressSections: [
+      "4. Handler Threads",
+      "13A. Queued Surface Messages",
+      "16. Recovery And Test Coverage",
+    ],
+    scope:
+      "Thread start/follow-up/report/episode contracts, handler-local continuation, FIFO surface queues, blocking input and timer persistence, ownership, cancellation, crash/restart recovery, and runtime-state integration tests through package APIs.",
   },
   {
     id: "workflows-bridge",
     title: "Workflow source library and task-agent bridge",
-    featureIds: ["workflows-generated-surface", "execute-typescript-surface", "context-budget-observability"],
+    featureIds: [
+      "workflows-generated-surface",
+      "execute-typescript-surface",
+      "context-budget-observability",
+    ],
     progressSections: ["6. Workflows Source, Build, And Generated Surface"],
-    scope: "App-owned Workflows source, generated @svvyx/workflows surface, package generation/link refresh, official Smithers CLI instructions, runtime-owned runTaskAgent bridge, parameters, cancellation/failure output, and packaged-app-safe integration. Never use repo-root workflows as product runtime assets.",
+    scope:
+      "App-owned Workflows source, generated @svvyx/workflows surface, package generation/link refresh, official Smithers CLI instructions, runtime-owned runTaskAgent bridge, parameters, cancellation/failure output, and packaged-app-safe integration. Never use repo-root workflows as product runtime assets.",
   },
   {
     id: "extensions-agents",
     title: "Extensions, secrets, ambient resources, and agent profiles",
-    featureIds: ["provider-auth", "ambient-agent-resources", "snippets", "extension-env-secrets", "web-extension-surface", "extension-loading", "agent-profiles"],
-    progressSections: ["2A. Prompt-Only TinyFish Web Extension", "11. Agents Pane And Agent Profiles", "14. Agents, Extensions, And Generated Agent Context", "14A. Ambient Agent Resources"],
-    scope: "@svvy/extensions source/build/loading, generated prompt contracts, TinyFish Web instructions, snippets, env/secret references and host secret mutations, provider auth, ambient-resource settings, agent profile resolution, and package/integration tests with raw-secret non-disclosure.",
+    featureIds: [
+      "provider-auth",
+      "ambient-agent-resources",
+      "snippets",
+      "extension-env-secrets",
+      "web-extension-surface",
+      "extension-loading",
+      "agent-profiles",
+    ],
+    progressSections: [
+      "2A. Prompt-Only TinyFish Web Extension",
+      "11. Agents Pane And Agent Profiles",
+      "14. Agents, Extensions, And Generated Agent Context",
+      "14A. Ambient Agent Resources",
+    ],
+    scope:
+      "@svvy/extensions source/build/loading, generated prompt contracts, TinyFish Web instructions, snippets, env/secret references and host secret mutations, provider auth, ambient-resource settings, agent profile resolution, and package/integration tests with raw-secret non-disclosure.",
   },
   {
     id: "desktop-bootstrap",
     title: "Desktop facade and app bootstrap cutover",
-    featureIds: ["desktop-shell", "multi-session-support", "multi-workspace-runtime", "workspace-runtime-recovery"],
-    progressSections: ["Current Baseline", "0A. Effect Package Architecture", "8. Workspace Navigation, Live Surfaces, And Core Projection"],
-    scope: "@svvy/desktop facade-only host lifecycle and src/bun bootstrap composition through real package layers. Remove renderer-local authority and injected fake production paths. Add composed app/bootstrap tests that exercise renderer-to-facade-to-runtime-to-state behavior.",
+    featureIds: [
+      "desktop-shell",
+      "multi-session-support",
+      "multi-workspace-runtime",
+      "workspace-runtime-recovery",
+    ],
+    progressSections: [
+      "Current Baseline",
+      "0A. Effect Package Architecture",
+      "8. Workspace Navigation, Live Surfaces, And Core Projection",
+    ],
+    scope:
+      "@svvy/desktop facade-only host lifecycle and src/bun bootstrap composition through real package layers. Remove renderer-local authority and injected fake production paths. Add composed app/bootstrap tests that exercise renderer-to-facade-to-runtime-to-state behavior.",
   },
   {
     id: "renderer-surfaces",
     title: "Renderer integration and interactive surfaces",
-    featureIds: ["multi-surface-runtime", "workspace-runtime-recovery", "command-palette", "composer-mention-links", "artifacts-projection", "prompt-history", "assistant-markdown-rendering", "app-logs-surface"],
-    progressSections: ["8. Workspace Navigation, Live Surfaces, And Core Projection", "9. Command Palette And Quick Open", "10. Pane Layout, Surface Ownership, And Expanded Surfaces", "13. Composer Mention Links", "19. App Logs Surface"],
-    scope: "Svelte renderer read-model consumption, workspace tabs, session/sidebar state, Dockview placement and restore, command palette/hotkeys, composer mentions, artifacts, markdown, logs, stable live-state slots, and mounted tests against real desktop/runtime facades rather than renderer-local fake state.",
+    featureIds: [
+      "multi-surface-runtime",
+      "workspace-runtime-recovery",
+      "command-palette",
+      "composer-mention-links",
+      "artifacts-projection",
+      "prompt-history",
+      "assistant-markdown-rendering",
+      "app-logs-surface",
+    ],
+    progressSections: [
+      "8. Workspace Navigation, Live Surfaces, And Core Projection",
+      "9. Command Palette And Quick Open",
+      "10. Pane Layout, Surface Ownership, And Expanded Surfaces",
+      "13. Composer Mention Links",
+      "19. App Logs Surface",
+    ],
+    scope:
+      "Svelte renderer read-model consumption, workspace tabs, session/sidebar state, Dockview placement and restore, command palette/hotkeys, composer mentions, artifacts, markdown, logs, stable live-state slots, and mounted tests against real desktop/runtime facades rather than renderer-local fake state.",
   },
 ];
-
-
 
 type WorkflowAgentInput = {
   taskSlug: string;
@@ -265,13 +366,69 @@ const reviewModel = usePiAgent
   : useGeminiCliAgent
     ? process.env.SVVY_WORKFLOWS_GEMINI_REVIEW_MODEL?.trim() || "gemini-2.5-pro"
     : process.env.SVVY_WORKFLOWS_REVIEW_MODEL?.trim() || "gpt-5.6-sol";
-const planner = createWorkflowAgent({ taskSlug: "complete-product-v2-audit", model: reviewModel, reasoningEffort: "xhigh", timeoutMs: 3 * 60 * 60 * 1000, maxOutputBytes: 3_000_000, sandbox: "read-only", fullAuto: true });
-const packagePlanner = createWorkflowAgent({ taskSlug: "complete-product-v2-package-plan", model: generalModel, reasoningEffort: "medium", timeoutMs: 90 * 60 * 1000, maxOutputBytes: 3_000_000, sandbox: "read-only", fullAuto: true });
-const testAuthor = createWorkflowAgent({ taskSlug: "complete-product-v2-tests", model: generalModel, reasoningEffort: "high", timeoutMs: 3 * 60 * 60 * 1000, maxOutputBytes: 4_000_000, sandbox: "workspace-write", fullAuto: true });
-const implementer = createWorkflowAgent({ taskSlug: "complete-product-v2-implement", model: generalModel, reasoningEffort: "high", timeoutMs: 3 * 60 * 60 * 1000, maxOutputBytes: 4_000_000, sandbox: "workspace-write", fullAuto: true });
-const reviewer = createWorkflowAgent({ taskSlug: "complete-product-v2-review-restored", model: reviewModel, reasoningEffort: "xhigh", timeoutMs: 90 * 60 * 1000, maxOutputBytes: 3_000_000, sandbox: "read-only", fullAuto: true });
-const fixer = createWorkflowAgent({ taskSlug: "complete-product-v2-fix-restored", model: generalModel, reasoningEffort: "high", timeoutMs: 3 * 60 * 60 * 1000, maxOutputBytes: 4_000_000, sandbox: "workspace-write", fullAuto: true });
-const e2eAgent = createWorkflowAgent({ taskSlug: "complete-product-v2-e2e", model: usePiAgent ? generalModel : "gpt-5.3-codex-spark", reasoningEffort: "high", timeoutMs: 3 * 60 * 60 * 1000, maxOutputBytes: 4_000_000, sandbox: "workspace-write", fullAuto: true });
+const planner = createWorkflowAgent({
+  taskSlug: "complete-product-v2-audit",
+  model: reviewModel,
+  reasoningEffort: "xhigh",
+  timeoutMs: 3 * 60 * 60 * 1000,
+  maxOutputBytes: 3_000_000,
+  sandbox: "read-only",
+  fullAuto: true,
+});
+const packagePlanner = createWorkflowAgent({
+  taskSlug: "complete-product-v2-package-plan",
+  model: generalModel,
+  reasoningEffort: "medium",
+  timeoutMs: 90 * 60 * 1000,
+  maxOutputBytes: 3_000_000,
+  sandbox: "read-only",
+  fullAuto: true,
+});
+const testAuthor = createWorkflowAgent({
+  taskSlug: "complete-product-v2-tests",
+  model: generalModel,
+  reasoningEffort: "high",
+  timeoutMs: 3 * 60 * 60 * 1000,
+  maxOutputBytes: 4_000_000,
+  sandbox: "workspace-write",
+  fullAuto: true,
+});
+const implementer = createWorkflowAgent({
+  taskSlug: "complete-product-v2-implement",
+  model: generalModel,
+  reasoningEffort: "high",
+  timeoutMs: 3 * 60 * 60 * 1000,
+  maxOutputBytes: 4_000_000,
+  sandbox: "workspace-write",
+  fullAuto: true,
+});
+const reviewer = createWorkflowAgent({
+  taskSlug: "complete-product-v2-review-restored",
+  model: reviewModel,
+  reasoningEffort: "xhigh",
+  timeoutMs: 90 * 60 * 1000,
+  maxOutputBytes: 3_000_000,
+  sandbox: "read-only",
+  fullAuto: true,
+});
+const fixer = createWorkflowAgent({
+  taskSlug: "complete-product-v2-fix-restored",
+  model: generalModel,
+  reasoningEffort: "high",
+  timeoutMs: 3 * 60 * 60 * 1000,
+  maxOutputBytes: 4_000_000,
+  sandbox: "workspace-write",
+  fullAuto: true,
+});
+const e2eAgent = createWorkflowAgent({
+  taskSlug: "complete-product-v2-e2e",
+  model: usePiAgent ? generalModel : "gpt-5.3-codex-spark",
+  reasoningEffort: "high",
+  timeoutMs: 3 * 60 * 60 * 1000,
+  maxOutputBytes: 4_000_000,
+  sandbox: "workspace-write",
+  fullAuto: true,
+});
 
 export default smithers((ctx) => {
   const input = inputSchema.parse(ctx.input ?? {});
@@ -296,10 +453,7 @@ export default smithers((ctx) => {
     ]),
   );
   const packageImplementations = new Map(
-    activePackages.map((item) => [
-      item.id,
-      ctx.latest("implementation", `${item.id}-implement`),
-    ]),
+    activePackages.map((item) => [item.id, ctx.latest("implementation", `${item.id}-implement`)]),
   );
   const allPackagesReady = activePackages.every(
     (item) =>
@@ -330,7 +484,12 @@ export default smithers((ctx) => {
   return (
     <Workflow name="svvy-complete-product-v2" cache={false}>
       <Sequence>
-        <Task id="audit-product" output={outputs.audit} agent={planner} timeoutMs={input.taskTimeoutMs}>
+        <Task
+          id="audit-product"
+          output={outputs.audit}
+          agent={planner}
+          timeoutMs={input.taskTimeoutMs}
+        >
           {auditPrompt(referenceWorktreePath)}
         </Task>
 
@@ -590,19 +749,11 @@ function reviewPrompt(
   return `${commonRules(referenceWorktreePath)}\n\nReview round ${round} for ${item.id} — ${item.title}. Read the complete branch diff against main and relevant source, not summaries alone. Scope: ${item.scope}\nTests: ${tests.summary}\nImplementation: ${implementation.summary}\n\nAct as a strict package-migration reviewer. Verify behavior is owned by the correct package, public APIs are real and composed, state transitions and failures are durable, renderer/desktop do not retain authority, tests defend observable contracts through real layers, and no unchecked scoped roadmap item is falsely treated as done. Run focused checks. Approve only with no blocker, high, medium, or low findings and no unverified scoped behavior. Set continueLoop true for actionable code, test, or doc findings and false only for a genuine external blocker.`;
 }
 
-function addressPrompt(
-  item: WorkPackage,
-  review?: Review,
-  referenceWorktreePath?: string,
-) {
+function addressPrompt(item: WorkPackage, review?: Review, referenceWorktreePath?: string) {
   return `${commonRules(referenceWorktreePath)}\n\nAddress every finding from the latest review for ${item.id} — ${item.title}.\nVerdict: ${review?.verdict ?? "CHANGES_REQUIRED"}\nSummary: ${review?.summary ?? "No summary"}\nFindings:\n${formatFindings(review)}\nBlockers:\n${formatList(review?.blockers)}\n\nFix causes, not assertions or symptoms. Add or adjust contract tests when a finding exposes an unprotected behavior. Run focused checks and a smoke path, then commit the repair. Return BLOCKED only for an external prerequisite that source changes cannot resolve.`;
 }
 
-function integrationPrompt(
-  items: WorkPackage[],
-  branch: string,
-  referenceWorktreePath?: string,
-) {
+function integrationPrompt(items: WorkPackage[], branch: string, referenceWorktreePath?: string) {
   const branches = items.map((item) => `${branch}-${item.id}`);
   return `${commonRules(referenceWorktreePath)}\n\nIntegrate the approved package branches into the current integration branch in this exact dependency order:\n${formatList(branches)}\n\nInspect every branch diff before merging. Require its approved review output to match the actual branch. Merge or cherry-pick the complete committed package work; never discard tests to resolve conflicts. Resolve overlaps according to the PRD, generated contracts, package ownership, and the current package architecture rather than whichever branch merged first. Reject and repair stale source-relative imports, fake facades, duplicated authorities, compatibility paths, invalid generated ledgers, and package cycles. After each logical dependency group, run its focused package and integration tests so failures are attributable. Finish with all package typechecks and backend tests green, a clean committed integration branch, and an exact list of merged package ids and unresolved issues.`;
 }
@@ -628,7 +779,14 @@ function finalAddressPrompt(review?: Review) {
 }
 
 function formatFindings(review?: Review) {
-  return review?.findings.length ? review.findings.map((finding) => `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`).join("\n") : "- none";
+  return review?.findings.length
+    ? review.findings
+        .map(
+          (finding) =>
+            `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`,
+        )
+        .join("\n")
+    : "- none";
 }
 
 function formatList(items?: string[]) {

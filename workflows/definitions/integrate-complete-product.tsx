@@ -12,8 +12,18 @@ const inputSchema = z.object({
   branch: z.string().default("workflow/complete-product-v2-integrated"),
   baseBranch: z.string().default("main"),
   packageIds: z.array(z.string()).optional(),
-  taskTimeoutMs: z.number().int().positive().default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_TASK_TIMEOUT_MS, 3 * 60 * 60 * 1000)),
-  reviewTimeoutMs: z.number().int().positive().default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_REVIEW_TIMEOUT_MS, 90 * 60 * 1000)),
+  taskTimeoutMs: z
+    .number()
+    .int()
+    .positive()
+    .default(
+      parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_TASK_TIMEOUT_MS, 3 * 60 * 60 * 1000),
+    ),
+  reviewTimeoutMs: z
+    .number()
+    .int()
+    .positive()
+    .default(parsePositiveInt(process.env.SVVY_COMPLETE_PRODUCT_REVIEW_TIMEOUT_MS, 90 * 60 * 1000)),
   maxReviewIterations: z.number().int().positive().default(8),
   maxFinalIterations: z.number().int().positive().default(8),
 });
@@ -78,67 +88,80 @@ const packages: IntegrationPackage[] = [
     id: "core-contracts",
     title: "Core schemas and package boundaries",
     sourceBranch: "workflow/complete-product-v2-core-contracts",
-    scope: "Integrate canonical branded ids, errors, recovery and context contracts, generated declarations, package-boundary ledgers, and Effect service ownership without pulling package-private behavior into @svvy/core.",
+    scope:
+      "Integrate canonical branded ids, errors, recovery and context contracts, generated declarations, package-boundary ledgers, and Effect service ownership without pulling package-private behavior into @svvy/core.",
   },
   {
     id: "state-services",
     title: "Durable state services and read models",
     sourceBranch: "workflow/complete-product-v2-state-services",
-    scope: "Integrate SQLite-backed durable facts, artifacts, queues, waits, commands, logs, session read models, transactional invariants, invalidation, redaction, and real state layers while reconciling the core contract shape already on the integration branch.",
+    scope:
+      "Integrate SQLite-backed durable facts, artifacts, queues, waits, commands, logs, session read models, transactional invariants, invalidation, redaction, and real state layers while reconciling the core contract shape already on the integration branch.",
   },
   {
     id: "sandbox-pi-runtime",
     title: "Sandbox and pi-backed actor runtime",
     sourceBranch: "workflow/complete-product-v2-sandbox-pi-runtime",
-    scope: "Integrate native sandbox policy enforcement and pi-backed actor/session lifecycle, preserving pi ownership of interaction, process cleanup, streaming, abort, and failure behavior without alternate shells or test-only runtime paths.",
+    scope:
+      "Integrate native sandbox policy enforcement and pi-backed actor/session lifecycle, preserving pi ownership of interaction, process cleanup, streaming, abort, and failure behavior without alternate shells or test-only runtime paths.",
   },
   {
     id: "threads-queues-recovery",
     title: "Handler threads, queues, waits, and recovery",
     sourceBranch: "workflow/complete-product-v2-threads-queues-recovery",
-    scope: "Integrate handler continuation, FIFO surface queues, durable episodes, blocking input, timers, ownership, cancellation, crash/restart recovery, and runtime-state boundaries against the canonical core/state APIs now present.",
+    scope:
+      "Integrate handler continuation, FIFO surface queues, durable episodes, blocking input, timers, ownership, cancellation, crash/restart recovery, and runtime-state boundaries against the canonical core/state APIs now present.",
   },
   {
     id: "commands-tools",
     title: "Commands and tools lifecycle",
     sourceBranch: "workflow/complete-product-v2-commands-tools",
-    scope: "Integrate accepted shell, Apply Patch, execute_typescript, nested child, request-input, approval, cancellation, timeout, failure, oversized-output, projection, and recovery lifecycles through runtime-owned command control.",
+    scope:
+      "Integrate accepted shell, Apply Patch, execute_typescript, nested child, request-input, approval, cancellation, timeout, failure, oversized-output, projection, and recovery lifecycles through runtime-owned command control.",
   },
   {
     id: "workflows-bridge",
     title: "Workflow source library and task-agent bridge",
     sourceBranch: "workflow/complete-product-v2-workflows-bridge",
-    scope: "Integrate app-owned workflow source/build/link assets and the narrow runtime-owned runTaskAgent bridge with durable attempts, cancellation, generated declarations, packaged-app-safe Smithers usage, and no loopback runtime-control tools.",
+    scope:
+      "Integrate app-owned workflow source/build/link assets and the narrow runtime-owned runTaskAgent bridge with durable attempts, cancellation, generated declarations, packaged-app-safe Smithers usage, and no loopback runtime-control tools.",
   },
   {
     id: "runtime-composition",
     title: "Runtime composition and recovery",
     sourceBranch: "workflow/complete-product-v2-runtime-composition",
-    scope: "Integrate composed Effect layers, app-global and workspace runtime scopes, source coordinators, invalidation, recovery claims and leases, workflow task-attempt scopes, context budgets, notifications, and bootstrap seams after all lower-level contracts have landed.",
+    scope:
+      "Integrate composed Effect layers, app-global and workspace runtime scopes, source coordinators, invalidation, recovery claims and leases, workflow task-attempt scopes, context budgets, notifications, and bootstrap seams after all lower-level contracts have landed.",
   },
   {
     id: "extensions-agents",
     title: "Extensions, agents, profiles, env, and secrets",
     sourceBranch: "workflow/complete-product-v2-extensions-agents",
-    scope: "Integrate extension source/build/load authority, agent profiles and manifests, promoted build verification, CLI readiness, TinyFish guidance, env/secret mutation boundaries, generated packages, and app/runtime composition without exposing raw secrets.",
+    scope:
+      "Integrate extension source/build/load authority, agent profiles and manifests, promoted build verification, CLI readiness, TinyFish guidance, env/secret mutation boundaries, generated packages, and app/runtime composition without exposing raw secrets.",
   },
   {
     id: "desktop-bootstrap",
     title: "Desktop bootstrap and facade composition",
     sourceBranch: "workflow/complete-product-v2-desktop-bootstrap",
-    scope: "Integrate @svvy/desktop and Bun bootstrap strictly over injected package facades, runtime generation fencing, restart/workspace recovery, queue draining, restored workspace cleanup, title worker scopes, teardown, and packaged lifecycle behavior.",
+    scope:
+      "Integrate @svvy/desktop and Bun bootstrap strictly over injected package facades, runtime generation fencing, restart/workspace recovery, queue draining, restored workspace cleanup, title worker scopes, teardown, and packaged lifecycle behavior.",
   },
   {
     id: "renderer-surfaces",
     title: "Renderer surfaces and native windows",
     sourceBranch: "workflow/complete-product-v2-renderer-surfaces",
-    scope: "Integrate durable multi-surface restoration, tabs/sidebar/panel state, detached native windows, workspace routing, renderer notifications, recovery facts, and UI state without moving authority out of packages/runtime/state.",
+    scope:
+      "Integrate durable multi-surface restoration, tabs/sidebar/panel state, detached native windows, workspace routing, renderer notifications, recovery facts, and UI state without moving authority out of packages/runtime/state.",
   },
 ];
 
 const model = process.env.SVVY_WORKFLOWS_GEMINI_MODEL?.trim() || "gemini-2.5-flash-lite";
 const reviewModel = process.env.SVVY_WORKFLOWS_GEMINI_REVIEW_MODEL?.trim() || model;
-const heartbeatTimeoutMs = parsePositiveInt(process.env.SVVY_WORKFLOWS_HEARTBEAT_TIMEOUT_MS, 20 * 60 * 1000);
+const heartbeatTimeoutMs = parsePositiveInt(
+  process.env.SVVY_WORKFLOWS_HEARTBEAT_TIMEOUT_MS,
+  20 * 60 * 1000,
+);
 const integrationAgents = new Map(
   packages.map((item) => [
     item.id,
@@ -200,7 +223,9 @@ export default smithers((ctx) => {
     (item) => packageReviews.get(item.id)?.approved === true,
   );
   const finalReview = ctx.latest("review", "final-integration-review") as Review | undefined;
-  const finalReviewCount = (ctx.outputs.review ?? []).filter((row) => row.packageId === "final").length;
+  const finalReviewCount = (ctx.outputs.review ?? []).filter(
+    (row) => row.packageId === "final",
+  ).length;
   const stopFinal = finalReview?.approved === true || finalReview?.continueLoop === false;
 
   return (
@@ -256,7 +281,10 @@ export default smithers((ctx) => {
               onMaxReached="fail"
             >
               <Sequence>
-                {finalReview !== undefined && finalReviewCount > 0 && finalReview.approved !== true && finalReview.continueLoop !== false ? (
+                {finalReview !== undefined &&
+                finalReviewCount > 0 &&
+                finalReview.approved !== true &&
+                finalReview.continueLoop !== false ? (
                   <Task
                     id="final-integration-fix"
                     output={outputs.integration}
@@ -321,7 +349,12 @@ function commonRules() {
 
 function integrationPrompt(item: IntegrationPackage, review: Review | undefined, round: number) {
   const findings = review?.findings.length
-    ? review.findings.map((finding) => `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`).join("\n")
+    ? review.findings
+        .map(
+          (finding) =>
+            `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`,
+        )
+        .join("\n")
     : "- none; this is the first semantic integration pass";
   return `${commonRules()}\n\nIntegration round ${round} for ${item.id} — ${item.title}.\nSource branch: ${item.sourceBranch}\nScope: ${item.scope}\n\nCurrent reviewer findings:\n${findings}\n\nWork in the current integration worktree. Compare the source branch's final intended state to the current integration branch through its merge base, relevant commit summaries, file stats, and targeted hunks. Integrate the complete scoped contract semantically in dependency order. Verify every adopted test still defends a real observable contract and update it for canonical APIs where needed. Resolve all listed findings at the source. Run the focused package/app checks that cover this slice plus a smoke path. Commit only the scoped integration. Return BLOCKED only for an external prerequisite; ordinary conflicts or failing code must be repaired.`;
 }
@@ -332,7 +365,12 @@ function integrationReviewPrompt(item: IntegrationPackage, round: number) {
 
 function finalFixPrompt(review: Review) {
   const findings = review.findings.length
-    ? review.findings.map((finding) => `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`).join("\n")
+    ? review.findings
+        .map(
+          (finding) =>
+            `- [${finding.severity}] ${finding.location}: ${finding.problem} Required: ${finding.requiredAction}`,
+        )
+        .join("\n")
     : "- none";
   return `${commonRules()}\n\nFinal composed-product repair. The ten package branches are integrated. Repair every root cause from the strict final review without undoing package ownership or weakening tests.\n\nFindings:\n${findings}\nBlockers:\n${review.blockers.map((item) => `- ${item}`).join("\n") || "- none"}\n\nReproduce each failure, repair production contracts at their owners, reconcile generated declarations and source-of-truth docs, then run focused checks, bun run check, the strict e2e coverage inventory gate, and representative composed app smoke paths that do not require the full OrbStack lane. Commit the complete repair.`;
 }
