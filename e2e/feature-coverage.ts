@@ -330,6 +330,9 @@ export function validateFeatureE2ECoverage(
     if (!productFeaturesById.has(item.featureId)) {
       errors.push(`Unknown e2e coverage feature "${item.featureId}".`);
     }
+    if (item.level === "live" && item.testFiles.length === 0) {
+      errors.push(`Live feature "${item.featureId}" must name a test file.`);
+    }
     if (item.level === "missing" && item.testFiles.length > 0) {
       errors.push(`Missing feature "${item.featureId}" must not claim test files.`);
     }

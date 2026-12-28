@@ -11,6 +11,20 @@ describe("e2e feature coverage inventory", () => {
     expect(validateFeatureE2ECoverage(availableTestFiles)).toEqual([]);
   });
 
+  test("rejects a live claim without a test file", () => {
+    const item = FEATURE_E2E_COVERAGE.find((entry) => entry.level === "live");
+    if (!item) throw new Error("Expected a live coverage fixture");
+    const files = item.testFiles;
+    try {
+      item.testFiles = [];
+      expect(validateFeatureE2ECoverage(availableTestFiles, true)).toContain(
+        `Live feature "${item.featureId}" must name a test file.`,
+      );
+    } finally {
+      item.testFiles = files;
+    }
+  });
+
   test("keeps every shipped feature free of named e2e lifecycle gaps", () => {
     expect(validateFeatureE2ECoverage(availableTestFiles, true)).toEqual([]);
   });
